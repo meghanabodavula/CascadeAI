@@ -4,7 +4,7 @@ import type { ApiResponse, ApiError } from "@/types";
 // FastAPI Backend — Typed Fetch Wrapper
 // ==============================================================
 
-export const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:8000";
+export const API_BASE = process.env.NEXT_PUBLIC_API_URL ?? "";
 
 // ---------------------------------------------------------------
 // Core fetch helper
