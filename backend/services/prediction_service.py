@@ -1,5 +1,5 @@
 from fastapi import HTTPException
-from backend.services.weather_service import get_current_weather
+from services.weather_service import get_current_weather
 
 # ==============================================================
 # Prediction Service — Flood Prediction Rules Engine

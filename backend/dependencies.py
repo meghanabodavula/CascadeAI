@@ -1,8 +1,8 @@
 import jwt
 from fastapi import Header, HTTPException, Request
-from backend.config import settings
-from backend.db.session import async_session
-from backend.models.db import ProfileModel
+from config import settings
+from db.session import async_session
+from models.db import ProfileModel
 from sqlalchemy.future import select
 
 

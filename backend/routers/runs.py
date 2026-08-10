@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Depends, HTTPException
-from backend.schemas.api import RunResponse, CascadeGraphResponse
-from backend.db.session import get_db
+from schemas.api import RunResponse, CascadeGraphResponse
+from db.session import get_db
 
 # ==============================================================
 # Simulation Runs API Router

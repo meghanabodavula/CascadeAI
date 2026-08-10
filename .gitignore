@@ -10,8 +10,9 @@ frontend/.env.test.local
 frontend/.env.production.local
 
 # Backend
-backend/__pycache__/
-backend/*.pyc
+**/__pycache__/
+**/*.pyc
+*.pyc
 backend/.env
 backend/.venv/
 backend/env/

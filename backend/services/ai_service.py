@@ -23,10 +23,10 @@ async def ask_gemini(query: str, city: str = None, lat: float = None, lon: float
     Sends a query along with dynamic situation context to the Gemini LLM
     or resolves it locally if the key is missing or invalid.
     """
-    from backend.services.weather_service import get_current_weather
-    from backend.services.prediction_service import generate_prediction
-    from backend.services.scenario_engine import generate_dynamic_scenario
-    from backend.services.recommendation_service import generate_actions
+    from services.weather_service import get_current_weather
+    from services.prediction_service import generate_prediction
+    from services.scenario_engine import generate_dynamic_scenario
+    from services.recommendation_service import generate_actions
     
     weather = await get_current_weather(city=city, lat=lat, lon=lon)
     prediction = await generate_prediction(city=city, lat=lat, lon=lon)

@@ -1,4 +1,4 @@
-from backend.services.scenario_engine import generate_dynamic_scenario
+from services.scenario_engine import generate_dynamic_scenario
 
 # ==============================================================
 # Recommendation Service — Emergency Action Generator

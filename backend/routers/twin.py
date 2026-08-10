@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from typing import List
-from backend.schemas.api import AssetResponse, CascadeGraphResponse, ReadingCreate
-from backend.db.session import get_db
+from schemas.api import AssetResponse, CascadeGraphResponse, ReadingCreate
+from db.session import get_db
 
 # ==============================================================
 # City Twin API Router

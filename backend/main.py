@@ -1,12 +1,17 @@
 import os
+import sys
 import time
 import logging
 from datetime import datetime
+
+# Ensure current backend directory is first in sys.path for standalone imports
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+
 from fastapi import FastAPI, Depends, Request
 from fastapi.middleware.cors import CORSMiddleware
-from backend.config import settings
-from backend.routers import hazards, scenarios, runs, interventions, twin, weather, prediction, scenario, actions, export, analytics, assistant
-from backend.dependencies import verify_auth_role
+from config import settings
+from routers import hazards, scenarios, runs, interventions, twin, weather, prediction, scenario, actions, export, analytics, assistant
+from dependencies import verify_auth_role
 
 # ==============================================================
 # CASCADEAI — Production Monolith Application

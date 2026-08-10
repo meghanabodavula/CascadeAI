@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException
 from typing import List
-from backend.schemas.api import HazardCreate, HazardResponse
-from backend.db.session import get_db
+from schemas.api import HazardCreate, HazardResponse
+from db.session import get_db
 
 # ==============================================================
 # Hazards API Router

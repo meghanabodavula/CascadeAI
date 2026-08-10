@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query, HTTPException
 from fastapi.responses import StreamingResponse
-from backend.services import report_generator
+from services import report_generator
 
 # ==============================================================
 # Report Export API Router

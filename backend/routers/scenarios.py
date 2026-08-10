@@ -1,8 +1,8 @@
 from fastapi import APIRouter, Depends, HTTPException, BackgroundTasks
 from typing import List
-from backend.schemas.api import ScenarioCreate, ScenarioResponse
-from backend.db.session import get_db
-from backend.services.cascade_engine import cascade_engine
+from schemas.api import ScenarioCreate, ScenarioResponse
+from db.session import get_db
+from services.cascade_engine import cascade_engine
 
 # ==============================================================
 # Scenarios API Router
@@ -50,7 +50,7 @@ async def execute_scenario_run(id: str, background_tasks: BackgroundTasks, db=De
     return {"run_id": run_id, "status": "queued"}
 
 from pydantic import BaseModel
-from backend.services.ai_service import ask_gemini
+from services.ai_service import ask_gemini
 
 class AnalyzeRequest(BaseModel):
     rainfall: float

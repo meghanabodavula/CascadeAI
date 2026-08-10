@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Query
 from typing import List
-from backend.schemas.api import RecommendationAction
-from backend.services import recommendation_service
+from schemas.api import RecommendationAction
+from services import recommendation_service
 
 # ==============================================================
 # Recommendation Actions API Router

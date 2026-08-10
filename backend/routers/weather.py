@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query
-from backend.schemas.api import WeatherResponse
-from backend.services import weather_service
+from schemas.api import WeatherResponse
+from services import weather_service
 
 # ==============================================================
 # Weather API Router

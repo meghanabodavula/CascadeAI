@@ -1,7 +1,7 @@
 from fastapi import APIRouter, Depends, HTTPException, Query
 from typing import List, Optional
-from backend.schemas.api import InterventionResponse, InterventionUpdate
-from backend.db.session import get_db
+from schemas.api import InterventionResponse, InterventionUpdate
+from db.session import get_db
 
 # ==============================================================
 # Interventions API Router

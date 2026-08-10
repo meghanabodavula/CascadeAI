@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query
-from backend.schemas.api import PredictionResponse
-from backend.services import prediction_service
+from schemas.api import PredictionResponse
+from services import prediction_service
 
 # ==============================================================
 # Prediction API Router

@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query
-from backend.schemas.api import DynamicScenarioResponse
-from backend.services import scenario_engine
+from schemas.api import DynamicScenarioResponse
+from services import scenario_engine
 
 # ==============================================================
 # Dynamic Scenario API Router

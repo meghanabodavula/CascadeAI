@@ -1,10 +1,10 @@
 import math
 import logging
 import httpx
-from backend.services.weather_service import get_current_weather
-from backend.services.prediction_service import generate_prediction
-from backend.services.geocoding_service import forward_geocode, reverse_geocode
-from backend.services.osm_service import fetch_nearby_resources
+from services.weather_service import get_current_weather
+from services.prediction_service import generate_prediction
+from services.geocoding_service import forward_geocode, reverse_geocode
+from services.osm_service import fetch_nearby_resources
 
 # ==============================================================
 # Scenario Engine Service — Dynamic Hazard Decision Engine

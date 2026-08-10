@@ -1,6 +1,6 @@
 from fastapi import APIRouter, Query, HTTPException
 from pydantic import BaseModel
-from backend.services import ai_service
+from services import ai_service
 
 # ==============================================================
 # AI Assistant API Router

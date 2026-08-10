@@ -16,7 +16,7 @@ async def get_current_weather(city: str = None, lat: float = None, lon: float = 
     """
     # If city is provided but lat/lon is not, use geocoding to resolve coordinates first
     if (lat is None or lon is None) and city:
-        from backend.services.geocoding_service import forward_geocode
+        from services.geocoding_service import forward_geocode
         try:
             geo = await forward_geocode(city)
             lat = geo["lat"]
