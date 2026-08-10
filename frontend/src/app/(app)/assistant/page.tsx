@@ -4,6 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import { MessageSquare, Send, Bot, User, Sparkles, RefreshCw, AlertTriangle, ArrowRight, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui";
 import { useCascadeStore } from "@/store/cascade.store";
+import { API_BASE } from "@/lib/api";
 
 interface Message {
   sender: "user" | "ai";
@@ -52,7 +53,7 @@ export default function AIAssistantPage() {
 
     try {
       const token = localStorage.getItem("cascade_token") || "Viewer";
-      const response = await fetch("http://localhost:8000/api/v1/assistant/ask?city=Vijayawada", {
+      const response = await fetch(`${API_BASE}/api/v1/assistant/ask?city=Vijayawada`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

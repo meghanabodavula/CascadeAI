@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useCascadeStore } from "@/store/cascade.store";
+import { API_BASE } from "@/lib/api";
 import {
   Play, Pause, RotateCcw, CloudRain, Shield, AlertTriangle,
   Waves, Wind, Users, CheckCircle2, Circle, Sparkles, AlertCircle, RefreshCw
@@ -125,7 +126,7 @@ export default function ScenariosPage() {
     setIsLoadingAI(true);
     setErrorAI(null);
     try {
-      const response = await fetch("http://localhost:8000/api/v1/scenarios/analyze", {
+      const response = await fetch(`${API_BASE}/api/v1/scenarios/analyze`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(simulationParams),

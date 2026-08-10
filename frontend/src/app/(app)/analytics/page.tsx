@@ -7,6 +7,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui";
 import { useCascadeStore } from "@/store/cascade.store";
+import { API_BASE } from "@/lib/api";
 
 interface HistoricalWeatherItem {
   date: string;
@@ -62,7 +63,7 @@ export default function AnalyticsPage() {
     const token = localStorage.getItem("cascade_token") || "Viewer";
     const headers = { "Authorization": `Bearer ${token}` };
 
-    fetch("http://localhost:8000/api/v1/analytics?city=Vijayawada", { headers })
+    fetch(`${API_BASE}/api/v1/analytics?city=Vijayawada`, { headers })
       .then((res) => {
         if (!res.ok) {
           throw new Error("Analytics API error status: " + res.status);
@@ -91,7 +92,7 @@ export default function AnalyticsPage() {
       const token = localStorage.getItem("cascade_token") || "Viewer";
       const headers = { "Authorization": `Bearer ${token}` };
 
-      const response = await fetch("http://localhost:8000/api/v1/analytics/export?city=Vijayawada", { headers });
+      const response = await fetch(`${API_BASE}/api/v1/analytics/export?city=Vijayawada`, { headers });
       if (!response.ok) {
         throw new Error("Failed to export CSV: " + response.statusText);
       }

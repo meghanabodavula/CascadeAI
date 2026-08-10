@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui";
 import { useCascadeStore, SIMULATION_SUMMARY_FRAMES } from "@/store/cascade.store";
+import { API_BASE } from "@/lib/api";
 
 // ==============================================================
 // Reports Page — Dynamic Location Intelligence Executive Report
@@ -68,7 +69,7 @@ export default function ReportsPage() {
       const token = localStorage.getItem("cascade_token") || "Viewer";
       const headers = { "Authorization": `Bearer ${token}` };
       const queryStr = `lat=${mapCenter[0]}&lon=${mapCenter[1]}`;
-      const response = await fetch(`http://localhost:8000/api/v1/export/pdf?${queryStr}`, { headers });
+      const response = await fetch(`${API_BASE}/api/v1/export/pdf?${queryStr}`, { headers });
       if (!response.ok) {
         throw new Error("Failed to export PDF: " + response.statusText);
       }

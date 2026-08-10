@@ -2,6 +2,7 @@
 
 import { create } from "zustand";
 import type { CascadeNode, AlertItem, GraphNode, CascadeRun } from "@/types";
+import { API_BASE } from "@/lib/api";
 
 // ==============================================================
 // CascadeAI — Global Zustand Store
@@ -198,24 +199,24 @@ export const useCascadeStore = create<CascadeStore>((set, get) => ({
 
     try {
       // 1. Scenario (includes coordinates and assets)
-      const scenarioRes = await fetch(`http://localhost:8000/api/v1/scenario?${queryStr}`, { headers });
+      const scenarioRes = await fetch(`${API_BASE}/api/v1/scenario?${queryStr}`, { headers });
       if (!scenarioRes.ok) throw new Error("Scenario Service offline");
       const scenarioVal = await scenarioRes.json();
       
       const syncQueryStr = `lat=${scenarioVal.lat}&lon=${scenarioVal.lon}`;
 
       // 2. Weather
-      const weatherRes = await fetch(`http://localhost:8000/api/v1/weather?${syncQueryStr}`, { headers });
+      const weatherRes = await fetch(`${API_BASE}/api/v1/weather?${syncQueryStr}`, { headers });
       if (!weatherRes.ok) throw new Error("Weather Service offline");
       const weatherVal = await weatherRes.json();
 
       // 3. Prediction
-      const predictionRes = await fetch(`http://localhost:8000/api/v1/prediction?${syncQueryStr}`, { headers });
+      const predictionRes = await fetch(`${API_BASE}/api/v1/prediction?${syncQueryStr}`, { headers });
       if (!predictionRes.ok) throw new Error("Prediction Service offline");
       const predictionVal = await predictionRes.json();
 
       // 4. Actions
-      const actionsRes = await fetch(`http://localhost:8000/api/v1/actions?${syncQueryStr}`, { headers });
+      const actionsRes = await fetch(`${API_BASE}/api/v1/actions?${syncQueryStr}`, { headers });
       if (!actionsRes.ok) throw new Error("Actions Service offline");
       const actionsVal = await actionsRes.json();
 
