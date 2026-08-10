@@ -1,0 +1,161 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ==============================================================
+   CASCADEAI — Vision Pro / Startup Award-Winning Design System
+   Font: Sora | Glass Blur: 24px | Border Radius: 32px
+   Background: #030712 with #0F172A to #111827 gradient
+   ============================================================== */
+
+/* Import Sora Google Font */
+@import url("https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+/* Base reset */
+@layer base {
+  * {
+    box-sizing: border-box;
+    border-color: rgba(255, 255, 255, 0.08);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #030712;
+    background-image: radial-gradient(circle at 50% 0%, #0f172a 0%, #030712 70%);
+    background-attachment: fixed;
+    color: #f8fafc;
+    font-family: "Sora", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+  }
+
+  /* Custom scrollbar — native CSS */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #030712;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #1e293b;
+    border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #334155;
+  }
+}
+
+/* ==============================================================
+   COMPONENT LAYER — Glassmorphism & Cinematic Effects
+   ============================================================== */
+
+@layer components {
+  /* Award-Winning Glassmorphism Card (rgba(17,24,39,.72), 24px blur, 32px radius) */
+  .card {
+    @apply bg-gray-900/75 backdrop-blur-[24px] border border-white/[0.08] rounded-[32px] shadow-2xl shadow-black/70;
+  }
+
+  /* Hover Card with glowing cyan accent */
+  .card-hover {
+    @apply bg-gray-900/75 backdrop-blur-[24px] border border-white/[0.08] rounded-[32px] shadow-2xl shadow-black/70 transition-all duration-300 hover:border-sky-400/40 hover:-translate-y-1 hover:shadow-[0_0_35px_rgba(56,189,248,0.2)];
+  }
+
+  /* Section Title */
+  .section-title {
+    @apply text-xs font-extrabold uppercase tracking-widest text-slate-400;
+  }
+
+  /* State badge */
+  .state-badge {
+    @apply inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs font-bold border border-white/[0.08] backdrop-blur-[24px];
+  }
+
+  /* Domain badge */
+  .domain-badge {
+    @apply inline-flex items-center gap-1 px-3.5 py-1 rounded-full text-xs font-semibold bg-sky-500/15 text-sky-400 border border-sky-400/30 backdrop-blur-[24px];
+  }
+
+  /* Skeleton loading animation */
+  .skeleton {
+    @apply bg-slate-800/60 rounded-[32px] animate-pulse;
+  }
+
+  /* Metric value */
+  .metric-value {
+    @apply font-mono text-3xl font-extrabold text-white tracking-tight;
+  }
+
+  /* Pulse dot indicator */
+  .pulse-dot {
+    @apply relative inline-flex h-2.5 w-2.5;
+  }
+  .pulse-dot::before {
+    content: "";
+    @apply absolute inline-flex h-full w-full rounded-full opacity-75 animate-ping;
+  }
+  .pulse-dot::after {
+    content: "";
+    @apply relative inline-flex h-2.5 w-2.5 rounded-full;
+  }
+}
+
+/* ==============================================================
+   Leaflet map overrides — Black Mapbox-style Map
+   ============================================================== */
+.leaflet-container {
+  background: #060a12 !important;
+  font-family: "Sora", sans-serif !important;
+}
+
+/* Dark Mapbox style tile filter */
+.leaflet-tile-pane {
+  filter: brightness(0.6) contrast(1.3) invert(0.93) hue-rotate(180deg) saturate(1.5);
+}
+
+/* Custom dark glass Leaflet popups */
+.dark-leaflet-popup .leaflet-popup-content-wrapper,
+.leaflet-popup-content-wrapper {
+  background: rgba(17, 24, 39, 0.88) !important;
+  backdrop-filter: blur(24px) !important;
+  color: #f8fafc !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+  border-radius: 24px !important;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8) !important;
+}
+
+.dark-leaflet-popup .leaflet-popup-tip,
+.leaflet-popup-tip {
+  background: rgba(17, 24, 39, 0.88) !important;
+  border: 1px solid rgba(255, 255, 255, 0.12) !important;
+}
+
+.dark-leaflet-popup .leaflet-popup-close-button,
+.leaflet-popup-close-button {
+  color: #94a3b8 !important;
+}
+
+.dark-leaflet-popup .leaflet-popup-close-button:hover,
+.leaflet-popup-close-button:hover {
+  color: #f8fafc !important;
+}
+
+/* Toast Animations */
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.animate-slide-in-right {
+  animation: slideInRight 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

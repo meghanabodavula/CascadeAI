@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: cascadeai-backend
+    env: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: ENV
+        value: production
+      - key: APP_NAME
+        value: CascadeAI
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: OPENWEATHERMAP_API_KEY
+        sync: false
+      - key: CORS_ORIGINS
+        value: "*" # Set to production frontend domain in deployment
