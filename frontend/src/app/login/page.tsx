@@ -27,8 +27,9 @@ export default function LoginPage() {
 
   // If already logged in, redirect to dashboard
   useEffect(() => {
-    if (user) {
-      router.push("/dashboard");
+    const hasSession = user || (typeof window !== "undefined" && (localStorage.getItem("cascade_user") || localStorage.getItem("cascade_token") || document.cookie.includes("cascade_session=")));
+    if (hasSession) {
+      router.replace("/dashboard");
     }
   }, [user, router]);
 
